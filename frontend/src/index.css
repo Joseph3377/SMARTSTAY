@@ -1,0 +1,109 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   index.css  —  DROP-IN REPLACEMENT
+   Replace your existing src/index.css with this file.
+   ───────────────────────────────────────────────────────────────────────────── */
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background-color: #F5F0E8; /* warm parchment — overridden by CSS vars once loaded */
+}
+
+#root {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ── TOPBAR (the dark live-status bar at the very top) ────────────────────── */
+/* Wrap in a class-free selector that targets first child divs inside body root */
+div[style*="backgroundColor: '#1e293b'"][style*="padding: '10px 10%'"] {
+  background: #111827 !important;
+  letter-spacing: 0.02em !important;
+  border-bottom: 1px solid rgba(201,169,110,0.12) !important;
+}
+
+/* ── NAV BAR ─────────────────────────────────────────────────────────────── */
+nav[style*="position: 'sticky'"] {
+  background: rgba(253,252,250,0.96) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  border-bottom: 1px solid rgba(201,169,110,0.2) !important;
+  box-shadow: 0 1px 0 rgba(201,169,110,0.1) !important;
+  padding: 0 10% !important;
+  height: 68px !important;
+  align-items: center !important;
+}
+
+/* ── HERO SECTION ────────────────────────────────────────────────────────── */
+header[style*="var(--hero-bg)"] {
+  padding: 80px 10% 100px !important;
+}
+
+/* ── ROOM GRID ───────────────────────────────────────────────────────────── */
+/* Ensures room cards have proper gap */
+div[style*="gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))'"] {
+  gap: 28px !important;
+}
+
+/* ── PRINT / RECEIPT BUTTON ────────────────────────────────────────────── */
+button[style*="backgroundColor: 'var(--tag-bg)'"][style*="🖨️"] {
+  border-radius: 8px !important;
+}
+@media (max-width: 1024px) {
+  nav[style*="position: 'sticky'"] {
+    padding: 0 5% !important;
+  }
+
+  header[style*="var(--hero-bg)"],
+  main#rooms,
+  section[style*="padding: 0 10%"] {
+    padding-left: 5% !important;
+    padding-right: 5% !important;
+  }
+
+  div[style*="gridTemplateColumns: 'repeat(3, 1fr)'"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  div[style*="gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))'"] {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)) !important;
+  }
+}
+
+@media (max-width: 640px) {
+  header[style*="var(--hero-bg)"] h1 {
+    font-size: 2.25rem !important;
+  }
+
+  header[style*="var(--hero-bg)"] p {
+    font-size: 1rem !important;
+  }
+
+  nav[style*="position: 'sticky'"] {
+    height: auto !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  nav[style*="position: 'sticky'"] > div {
+    gap: 12px !important;
+    flex-wrap: wrap !important;
+  }
+
+  div[style*="gridTemplateColumns: 'repeat(auto-fill, minmax(350px, 1fr))'"] {
+    grid-template-columns: 1fr !important;
+  }
+
+  footer {
+    padding-left: 5% !important;
+    padding-right: 5% !important;
+  }
+}
